@@ -1,0 +1,25 @@
+/* =========================================================
+   Motion — one orchestrated moment (hero verification sweep)
+   plus gentle, action-driven transitions. Reduced motion respected.
+   ========================================================= */
+.js .cal-wall.animate .cal-sweep{animation:sweep 2.2s cubic-bezier(.45,.05,.35,1) .4s 1 forwards}
+@keyframes sweep{0%{opacity:0;top:10px}8%{opacity:1}92%{opacity:1}100%{opacity:0;top:calc(100% - 13px)}}
+.cal-wall .cal-tile:nth-child(2) .ok{transition-delay:.05s}.cal-wall .cal-tile:nth-child(3) .ok{transition-delay:.1s}
+.cal-wall .cal-tile:nth-child(4) .ok{transition-delay:.15s}.cal-wall .cal-tile:nth-child(5) .ok{transition-delay:.55s}
+.cal-wall .cal-tile:nth-child(6) .ok{transition-delay:.6s}.cal-wall .cal-tile:nth-child(7) .ok{transition-delay:.65s}
+.cal-wall .cal-tile:nth-child(8) .ok{transition-delay:.7s}
+
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.is-in{opacity:1;transform:none}
+.js .journey.reveal li{opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease}
+.js .journey.reveal.is-in li{opacity:1;transform:none}
+.js .journey.reveal.is-in li:nth-child(2){transition-delay:.08s}.js .journey.reveal.is-in li:nth-child(3){transition-delay:.16s}
+.js .journey.reveal.is-in li:nth-child(4){transition-delay:.24s}.js .journey.reveal.is-in li:nth-child(5){transition-delay:.32s}
+.js .journey.reveal.is-in li:nth-child(6){transition-delay:.4s}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .js .reveal,.js .journey.reveal li{opacity:1;transform:none}
+  .cal-sweep{display:none}
+}
